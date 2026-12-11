@@ -364,7 +364,7 @@
       max-width: 1200px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 60px;
       align-items: center;
       position: relative;
@@ -1270,7 +1270,7 @@
 
     /* ─── RESPONSIVE ─── */
     @media (max-width: 900px) {
-      .hero-content { grid-template-columns: 1fr; text-align: center; }
+      .hero-content { grid-template-columns: minmax(0, 1fr); text-align: center; }
       .hero-btns { justify-content: center; }
       .hero-stats { justify-content: center; }
       .hero-visual { margin-top: 10px; }
