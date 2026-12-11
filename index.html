@@ -1171,7 +1171,7 @@
       position: absolute; inset: 0;
       background: linear-gradient(180deg, transparent 60%, rgba(240,124,26,0.25) 100%);
     }
-    .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+    .hero-photo img { width: 100%; max-width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
     .hero-visual::before {
       content: '';
       position: absolute;
@@ -1188,8 +1188,9 @@
       max-width: 1200px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 24px;
+      align-items: start;
     }
     .post-card {
       background: #fff;
@@ -1204,9 +1205,11 @@
       font-family: inherit;
       display: flex;
       flex-direction: column;
+      min-width: 0;
+      width: 100%;
     }
     .post-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
-    .post-card img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; object-position: top; display: block; }
+    .post-card img { width: 100%; max-width: 100%; height: auto; display: block; }
     .post-card span {
       display: block;
       padding: 14px 16px;
@@ -1219,9 +1222,10 @@
     /* ─── SEGUROS ─── */
     .insurance-band {
       max-width: 1100px;
+      min-width: 0;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
       gap: 48px;
       align-items: center;
       background: linear-gradient(135deg, var(--orange) 0%, var(--orange-light) 100%);
@@ -1231,7 +1235,7 @@
       box-shadow: var(--shadow-lg);
     }
     .insurance-photo { border-radius: 24px; overflow: hidden; aspect-ratio: 1 / 1; background: #fff; }
-    .insurance-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .insurance-photo img { width: 100%; max-width: 100%; height: 100%; object-fit: cover; display: block; }
     .insurance-text h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; line-height: 1.2; margin-bottom: 16px; }
     .insurance-text p { font-size: .95rem; line-height: 1.7; opacity: .95; margin-bottom: 20px; }
     .insurers { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin-bottom: 28px; }
@@ -1254,14 +1258,14 @@
     }
 
     @media (max-width: 900px) {
-      .posts-grid { grid-template-columns: repeat(2, 1fr); }
+      .posts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .insurance-band { grid-template-columns: 1fr; padding: 32px 24px; text-align: center; }
       .insurers { justify-content: center; }
       .insurance-photo { max-width: 320px; margin: 0 auto; }
     }
-    @media (max-width: 480px) {
-      .posts-grid { gap: 14px; }
-      .post-card span { font-size: .8rem; padding: 10px 12px; }
+    @media (max-width: 600px) {
+      .posts-grid { grid-template-columns: minmax(0, 1fr); max-width: 380px; gap: 20px; }
+      .insurance-photo { max-width: 260px; }
     }
 
     /* ─── RESPONSIVE ─── */
@@ -1270,7 +1274,7 @@
       .hero-btns { justify-content: center; }
       .hero-stats { justify-content: center; }
       .hero-visual { margin-top: 10px; }
-      .hero-photo { max-width: 300px; margin: 0 auto; }
+      .hero-photo { max-width: 260px; aspect-ratio: 1 / 1.7; margin: 0 auto; }
       .hero-visual::before, .floating-badge { display: none; }
       .contact-wrapper { grid-template-columns: 1fr; }
     }
