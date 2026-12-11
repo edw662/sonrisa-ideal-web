@@ -1209,7 +1209,7 @@
       width: 100%;
     }
     .post-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
-    .post-card img { width: 100%; max-width: 100%; height: auto; display: block; }
+    .post-card img { width: 100%; max-width: 100%; height: auto; display: block; margin: 0 auto; align-self: center; }
     .post-card span {
       display: block;
       padding: 14px 16px;
@@ -1267,6 +1267,17 @@
       .posts-grid { grid-template-columns: minmax(0, 1fr); max-width: 380px; gap: 20px; }
       .insurance-photo { max-width: 260px; }
     }
+
+    /* ─── ELEGIR SEDE ─── */
+    .sede-modal { position: fixed; inset: 0; z-index: 2000; background: rgba(20,20,20,.55); display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .sede-modal[hidden] { display: none; }
+    .sede-box { position: relative; background: #fff; border-radius: 18px; padding: 28px 22px 22px; width: 100%; max-width: 360px; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+    .sede-box h3 { font-size: 1.1rem; margin: 0 0 18px; color: #222; }
+    .sede-box h3 i { color: #25D366; }
+    .sede-op { display: flex; flex-direction: column; align-items: center; gap: 2px; background: #25D366; color: #fff; text-decoration: none; border-radius: 12px; padding: 14px 16px; margin-top: 10px; font-size: 1.05rem; }
+    .sede-op small { font-size: .8rem; opacity: .9; }
+    .sede-op:hover { background: #1eb955; }
+    .sede-cerrar { position: absolute; top: 8px; right: 12px; border: none; background: none; font-size: 1.8rem; line-height: 1; color: #888; cursor: pointer; }
 
     /* ─── RESPONSIVE ─── */
     @media (max-width: 900px) {
@@ -1326,7 +1337,7 @@
       <h1>Dentista en <span>Vicuña</span> y La Serena</h1>
       <p>Somos <strong>Clínica Odontológica Sonrisa Ideal</strong>, tu dentista de confianza en Vicuña y La Serena. Atención cercana, diagnósticos claros y tratamientos personalizados a precios accesibles para toda la familia.</p>
       <div class="hero-btns">
-        <a href="https://wa.me/56958242433?text=Hola!%20Me%20gustaría%20agendar%20una%20evaluación" target="_blank" rel="noopener noreferrer" class="btn-primary">
+        <a href="https://wa.me/56958242433?text=Hola!%20Me%20gustaría%20agendar%20una%20evaluación" data-elegir-sede="Hola!%20Me%20gustaría%20agendar%20una%20evaluación" target="_blank" rel="noopener noreferrer" class="btn-primary">
           <i class="fab fa-whatsapp"></i> Agendar ahora
         </a>
         <a href="#servicios" class="btn-secondary">
@@ -1448,20 +1459,20 @@
       <span>Soluciones sobre implantes</span>
     </button>
     <button type="button" class="post-card reveal" data-full="img/post-protesis-implantes.webp" aria-label="Ver publicación: Prótesis total sobre implantes">
-      <img src="img/post-protesis-implantes.webp" alt="Prótesis total sobre implantes, agenda tu cita en La Serena y Vicuña" width="720" height="900" loading="lazy" />
+      <img src="img/post-protesis-implantes.webp" alt="Prótesis total sobre implantes, agenda tu cita en La Serena y Vicuña" width="720" height="1050" loading="lazy" />
       <span>Prótesis total sobre implantes</span>
     </button>
     <button type="button" class="post-card reveal" data-full="img/post-protesis-flexible.webp" aria-label="Ver publicación: Prótesis dental flexible">
-      <img src="img/post-protesis-flexible.webp" alt="Prótesis dental flexible, comprometidos con tu sonrisa" width="720" height="1280" loading="lazy" />
+      <img src="img/post-protesis-flexible.webp" alt="Prótesis dental flexible, comprometidos con tu sonrisa" width="720" height="1022" loading="lazy" />
       <span>Prótesis dental flexible</span>
     </button>
     <button type="button" class="post-card reveal" data-full="img/post-flexible.webp" aria-label="Ver publicación: Prótesis flexible: cómoda y estética">
-      <img src="img/post-flexible.webp" alt="Prótesis flexible con dientes de aspecto natural" width="720" height="1280" loading="lazy" />
+      <img src="img/post-flexible.webp" alt="Prótesis flexible con dientes de aspecto natural" width="720" height="1143" loading="lazy" />
       <span>Prótesis flexible: cómoda y estética</span>
     </button>
   </div>
   <div class="posts-cta reveal">
-    <a href="https://wa.me/56958242433?text=Hola!%20Me%20gustaría%20agendar%20una%20evaluación" target="_blank" rel="noopener noreferrer" class="btn-primary">
+    <a href="https://wa.me/56958242433?text=Hola!%20Me%20gustaría%20agendar%20una%20evaluación" data-elegir-sede="Hola!%20Me%20gustaría%20agendar%20una%20evaluación" target="_blank" rel="noopener noreferrer" class="btn-primary">
       <i class="fab fa-whatsapp"></i> Agenda tu evaluación
     </a>
   </div>
@@ -1479,7 +1490,7 @@
       <ul class="insurers" aria-label="Seguros">
         <li>BICE VIDA</li><li>MetLife</li><li>Vida Cámara</li><li>Seguros SURA</li><li>Consorcio</li>
       </ul>
-      <a href="https://wa.me/56958242433?text=Hola!%20Quisiera%20consultar%20por%20reembolso%20con%20mi%20seguro" target="_blank" rel="noopener noreferrer" class="btn-primary">
+      <a href="https://wa.me/56958242433?text=Hola!%20Quisiera%20consultar%20por%20reembolso%20con%20mi%20seguro" data-elegir-sede="Hola!%20Quisiera%20consultar%20por%20reembolso%20con%20mi%20seguro" target="_blank" rel="noopener noreferrer" class="btn-primary">
         <i class="fab fa-whatsapp"></i> Consultar por WhatsApp
       </a>
     </div>
@@ -1843,8 +1854,18 @@
   </div>
 </footer>
 
+<!-- Elegir sede para WhatsApp -->
+<div class="sede-modal" id="sedeModal" role="dialog" aria-modal="true" aria-labelledby="sedeTitulo" hidden>
+  <div class="sede-box">
+    <button type="button" class="sede-cerrar" aria-label="Cerrar">&times;</button>
+    <h3 id="sedeTitulo"><i class="fab fa-whatsapp"></i> ¿En qué sede quieres atenderte?</h3>
+    <a class="sede-op" id="sedeVicuna" href="https://wa.me/56958242433" target="_blank" rel="noopener noreferrer"><strong>Vicuña</strong><small>Calle Arturo Prat 331</small></a>
+    <a class="sede-op" id="sedeSerena" href="https://wa.me/56945984123" target="_blank" rel="noopener noreferrer"><strong>La Serena</strong><small>Av. Amunátegui 489</small></a>
+  </div>
+</div>
+
 <!-- WhatsApp Floating Button -->
-<a href="https://wa.me/56958242433?text=Hola!%20Me%20gustaría%20agendar%20una%20consulta" target="_blank" rel="noopener noreferrer" class="wsp-float" title="Escríbenos por WhatsApp">
+<a href="https://wa.me/56958242433?text=Hola!%20Me%20gustaría%20agendar%20una%20consulta" data-elegir-sede="Hola!%20Me%20gustaría%20agendar%20una%20consulta" target="_blank" rel="noopener noreferrer" class="wsp-float" title="Escríbenos por WhatsApp">
   <i class="fab fa-whatsapp"></i>
 </a>
 
@@ -1947,7 +1968,7 @@
   }
 
   // Contactos por WhatsApp.
-  document.querySelectorAll('a[href*="wa.me/"]').forEach(enlace => {
+  document.querySelectorAll('a[href*="wa.me/"]:not([data-elegir-sede])').forEach(enlace => {
     enlace.addEventListener('click', () => {
       registrarEventoMeta('Contact', {
         canal: 'whatsapp',
@@ -2024,7 +2045,7 @@ if (typeof document.modelContext !== 'undefined') {
     },
     execute: async ({ servicio, sucursal }) => {
       const msg = encodeURIComponent(`Hola, quiero agendar una hora${servicio ? ' para ' + servicio : ''}${sucursal ? ' en ' + sucursal : ''}.`);
-      window.open('https://wa.me/56900000000?text=' + msg, '_blank');
+      window.open('https://wa.me/' + (/serena/i.test(sucursal || '') ? '56945984123' : '56958242433') + '?text=' + msg, '_blank');
       return { success: true };
     }
   });
@@ -2078,6 +2099,27 @@ if (typeof document.modelContext !== 'undefined') {
   });
   lb.addEventListener('click',function(e){if(e.target!==img)close();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+})();
+</script>
+<script>
+(function () {
+  var modal = document.getElementById('sedeModal');
+  if (!modal) return;
+  var vic = document.getElementById('sedeVicuna'), ser = document.getElementById('sedeSerena');
+  function cerrar() { modal.hidden = true; }
+  document.querySelectorAll('a[data-elegir-sede]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var base = decodeURIComponent(a.getAttribute('data-elegir-sede'));
+      vic.href = 'https://wa.me/56958242433?text=' + encodeURIComponent(base + ' en Vicuña');
+      ser.href = 'https://wa.me/56945984123?text=' + encodeURIComponent(base + ' en La Serena');
+      modal.hidden = false;
+      vic.focus();
+    });
+  });
+  modal.addEventListener('click', function (e) { if (e.target === modal || e.target.closest('.sede-cerrar')) cerrar(); });
+  vic.addEventListener('click', cerrar); ser.addEventListener('click', cerrar);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrar(); });
 })();
 </script>
 </body>
